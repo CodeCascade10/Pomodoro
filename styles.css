@@ -1,0 +1,203 @@
+/* TITLE OUTSIDE TOP OF THE CONTAINER */
+.mode-title {
+  position: absolute;
+  top: 20px;          /* adjust to move closer/farther */
+  left: 50%;
+  transform: translateX(-50%);
+
+  font-size: 32px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 2px;
+
+  /* BEAUTIFUL BLUE NEON GLOW */
+  text-shadow:
+    0 0 6px   #4db8ff,
+    0 0 12px  #4db8ff,
+    0 0 20px  #1e90ff,
+    0 0 28px  #1e90ff,
+    0 0 40px  #1e90ff;
+
+  pointer-events: none;
+  user-select: none;
+  z-index: 9999;
+}
+
+/* Make sure body is relative for absolute positioning */
+body {
+  position: relative;
+}
+
+/* -------------------- GLOBAL LAYOUT -------------------- */
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;         /* Push container upward */
+  padding-top: 60px;               /* Adjust height from center */
+  background: #f5f5f5;
+  font-family: Arial, sans-serif;
+  transition: background 0.4s ease;
+}
+
+/* -------------------- MAIN BOX -------------------- */
+.container {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.18);
+  text-align: center;
+  width: 360px;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* -------------------- NAVIGATION BUTTONS -------------------- */
+nav button {
+  margin: 5px;
+  padding: 8px 15px;
+  border: none;
+  background: #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+nav button:hover {
+  background: #ccc;
+}
+
+/* -------------------- CLOCK -------------------- */
+#clock {
+  font-size: 60px;
+  margin: 30px 0;
+  font-weight: bold;
+  color: white !important;                     /* Always visible */
+  text-shadow: 0 0 8px rgba(0,0,0,0.9),
+               0 0 15px rgba(0,0,0,0.7);       /* Glow for visibility */
+  z-index: 1000;
+}
+
+/* -------------------- CONTROL BUTTONS -------------------- */
+main button {
+  padding: 12px 22px;
+  margin: 6px;
+  border: none;
+  border-radius: 8px;
+  background: #ef5350;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+main button:hover {
+  opacity: 0.85;
+}
+
+/* -------------------- POMODORO MODE -------------------- */
+body.pomodoro-mode {
+  background: #000000;       /* deep black focus mode */
+  color: white;
+}
+
+body.pomodoro-mode .container {
+  background: #111;
+  box-shadow: 0px 8px 25px rgba(255, 0, 0, 0.25);
+}
+
+body.pomodoro-mode button {
+  background: #222;
+  color: white;
+  border: 1px solid #444;
+}
+
+/* -------------------- SHORT BREAK MODE -------------------- */
+body.short-mode {
+  background: #2e9e2e;       /* green refresh mode */
+  color: white;
+}
+
+body.short-mode .container {
+  background: #3fbf3f;
+  box-shadow: 0px 8px 25px rgba(0,255,0,0.25);
+}
+
+body.short-mode button {
+  background: #2d8f2d;
+  color: white;
+  border: 1px solid #1f6f1f;
+}
+
+/* -------------------- LONG BREAK MODE -------------------- */
+body.long-mode {
+  background: #2f5fa0;       /* calm blue */
+  color: white;
+}
+
+body.long-mode .container {
+  background: #3f7fbf;
+  box-shadow: 0px 8px 25px rgba(0,150,255,0.25);
+}
+
+body.long-mode button {
+  background: #2d5f8f;
+  color: white;
+  border: 1px solid #244b75;
+}
+
+/* -------------------- CLOCK ALWAYS WHITE -------------------- */
+/* FIX CLOCK CENTERING */
+.progress-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;
+}
+
+#clock {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0;
+  font-size: 48px;
+  color: white !important;
+  text-shadow: 0 0 10px rgba(0,0,0,0.9);
+  z-index: 10;
+}
+
+
+.progress-ring {
+  transform: rotate(-90deg);
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.ring-bg {
+  fill: none;
+  stroke: #444;
+  stroke-width: 12;
+  opacity: 0.3;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.2s linear;
+}
+
+#clock {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 48px;
+  font-weight: bold;
+  z-index: 10;
+}
